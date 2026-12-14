@@ -528,12 +528,39 @@ body[data-pos="1"] .cover .roles{position:absolute;right:1%;top:calc(100% + 13px
 }
 @media(max-width:740px){body[data-pos="4"] .intro .channels{flex-wrap:wrap}body[data-pos="3"] .cover .roles{bottom:6px}}
 
+
+/* Role stickers */
+body[data-role="2"] .cover header .roles {
+ pointer-events:auto; gap:8px; color:#0a1931;
+ font:650 16px/18px Pix,DM,sans-serif; letter-spacing:0;
+}
+body[data-role="2"] .cover header .roles span {
+ display:flex; align-items:center; gap:6px; padding:4px 9px;
+ background:linear-gradient(#ffda75,#ffc34b); border:1px solid #091931;
+ border-radius:5px; box-shadow:inset 0 1px #fff9,inset 0 -1px #b35a1566,0 2px #071329;
+ transform:none; transform-origin:10% center;
+}
+body[data-role="2"] .cover header .roles span+span {
+ background:linear-gradient(#acf6dc,#81e8c5);margin-right:-9px;
+ box-shadow:inset 0 1px #fffa,inset 0 -1px #19746255,0 2px #071329;
+ transform-origin:90% center;
+}
+body[data-role="2"] .cover header .roles span:before{content:none}
+.roles svg{width:16px;height:16px;fill:currentColor;flex:none}
+@media(max-width:700px){
+ body[data-role="2"] .cover header .roles{font-size:14px;line-height:16px;gap:6px}
+ body[data-role="2"] .cover header .roles span{padding:4px 6px;gap:4px}
+ body[data-role="2"] .cover header .roles span+span{margin-right:0}
+}
+@media(max-width:355px){
+ body[data-role="2"] .cover header .roles{font-size:13px}
+}
 </style>
 </head>
 <body data-pos="1" class="night" data-action="0" data-back="1" data-cinema="0" data-edge="0" data-look="0" data-role="2" data-v="3">
 <div class="cover" id="top"><div aria-hidden="true" class="scenery"></div><div class="wrap"><header><a class="headshot" href="#about" title="About Ian"><img decoding="async" alt="About Ian Duncan Magee" src="journal-assets/6a1c3e00b4f611.jpg"/><img decoding="async" alt="" class="github-face" src="journal-assets/05e7ab95b5bc66.webp"/></a>
 <nav><a href="#writing">Articles</a><a href="#apps">Apps</a><a href="#career">Career</a><a href="#voices">Recommendations</a><a href="#about">About</a></nav>
-<div class="tools"><button aria-label="Play Paper Wings" aria-pressed="false" id="music"><b>▶</b><span>Paper Wings</span><i></i><i></i><i></i><i></i><i></i></button><button aria-label="Switch to day" id="theme" title="Switch to day">☀</button></div><audio loop="" preload="none" src="journal-assets/083907768197d1.mp3"></audio><div class="roles"><span>UX Researcher</span><span>App Developer</span></div></header>
+<div class="tools"><button aria-label="Play Paper Wings" aria-pressed="false" id="music"><b>▶</b><span>Paper Wings</span><i></i><i></i><i></i><i></i><i></i></button><button aria-label="Switch to day" id="theme" title="Switch to day">☀</button></div><audio loop="" preload="none" src="journal-assets/083907768197d1.mp3"></audio><div class="roles"><span><svg aria-hidden="true" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M4 1h6v1h2v2h1v6h-1v1h1v1h1v1h1v3h-2v-1h-1v-1h-1v-1h-1v-1H4v-1H2V9H1V4h1V2h2zM5 3v1H4v1H3v3h1v1h1v1h4V9h1V8h1V5h-1V4H9V3z"/></svg>UX Researcher</span><span><svg aria-hidden="true" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M3 4h2v2H4v1H3v2h1v1h1v2H3v-1H2v-1H1V9H0V7h1V6h1V5h1zM11 4h2v1h1v1h1v1h1v2h-1v1h-1v1h-1v1h-2v-2h1V9h1V7h-1V6h-1zM8 2h2v4H9v4H8v4H6v-4h1V6h1z"/></svg>App Developer</span></div></header>
 <div class="hero"><div class="intro">
 <div class="three"><p class="hello">Hey, I’m</p><div class="nameblock"><h1>Ian Duncan Magee</h1></div></div>
 <p class="three">I research how people play and create with AI. After LEGO and Meta, I started Ember Hatch to build apps of my own.</p>
@@ -887,6 +914,20 @@ soundPairs.forEach(([v,b])=>{
  v.addEventListener('pause',()=>endAudio(v))
 })
 song.addEventListener('play',()=>{restoreMusic=false;if(owner)endAudio(owner)})
+
+
+const stickers=el('header .roles')
+function tiltStickers(){
+ if(reduced.matches||stickers.getAnimations({subtree:true}).length)return
+ Array.from(stickers.children).forEach((tag,i)=>tag.animate([
+  {transform:'none'},
+  {transform:'rotate(-4deg) scale(1.045)',offset:.37},
+  {transform:'rotate(2deg)',offset:.69},
+  {transform:'none'}
+ ],{duration:660,delay:i*180,easing:'ease-in-out'}))
+}
+stickers.addEventListener('pointerenter',tiltStickers)
+document.fonts.ready.then(tiltStickers)
 
 function legacyAnchor(){
  const target = {'#work':'library','#journal':'writing','#home':'top'}[location.hash]
