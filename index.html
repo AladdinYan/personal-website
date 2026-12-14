@@ -600,10 +600,21 @@ all('[data-film]').forEach(b=>b.addEventListener('click',()=>{resume=!song.pause
 modal.addEventListener('close',()=>{if(resume)song.play()})
 const tabs=all('.shelf button'),panels=all('.panel'),figs=all('.quotes figure')
 function spotlight(i){
+ if(i!==2&&panels[2].classList.contains('on')){
+  fwFilm.pause()
+  endAudio(fwFilm)
+ }
  tabs.forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
  panels.forEach((b,j)=>b.classList.toggle('on',i===j))
 }
-tabs.forEach((b,i)=>b.onclick=()=>spotlight(i))
+tabs.forEach((b,i)=>b.onclick=()=>{
+ const entering=!panels[i].classList.contains('on')
+ spotlight(i)
+ if(i===2){
+  if(entering)fwFilm.currentTime=0
+  if(fwFilm.paused||fwFilm.muted)listen(fwFilm)
+ }
+})
 spotlight(0)
 let idx=0
 function recommend(delta){
@@ -792,10 +803,10 @@ function art(n){
  el('.land').innerHTML='<svg viewBox="0 0 660 435" preserveAspectRatio="none">'+g+'</svg>'
 }
 art(1)
-spotlight(2);update()
+update()
 
 const fwFilm=el('.laptop video')
-function cueFilm(){fwFilm.currentTime=3.6}
+function cueFilm(){if(!fwFilm.forced)fwFilm.currentTime=3.6}
 if(fwFilm.readyState)cueFilm()
 else fwFilm.addEventListener('loadedmetadata',cueFilm,{once:true})
 
